@@ -57,3 +57,9 @@ h1.title{font-size:clamp(44px,7vw,72px);line-height:1;margin-bottom:10px}
 .result{margin-top:24px;background:var(--ink);color:#fff;border-radius:26px;padding:28px;animation:up .5s var(--ease) both}.result h2{font-size:44px;line-height:1}.bar{height:16px;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden;margin:16px 0}.bar i{display:block;height:100%;width:var(--w);background:var(--yellow);border-radius:9px;animation:fill 1.2s var(--ease) both}
 @media(max-width:600px){.stats{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* two-column desktop layout for form pages */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start}
+.split-intro{position:sticky;top:110px}.split-intro .muted{max-width:380px;font-size:16px}
+.split .form{margin-top:0}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:20px}.split-intro{position:static}}

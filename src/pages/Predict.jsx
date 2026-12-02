@@ -59,9 +59,13 @@ export default function Predict() {
   const fields = [['cgpa', 'CGPA (0 to 10)', '0.1'], ['internships', 'Internships (whole number)'], ['projects', 'Projects (whole number)'], ['coding_score', 'Coding score (0 to 100)']];
 
   return (
-    <main className='wrap narrow'>
-      <h1 className='title'>Placement predictor</h1>
-      <p className='muted'>Demo only. The model is trained on made-up data. Never use a model like this to make real decisions about people.</p>
+    <main className='wrap'>
+     <div className='split'>
+      <div className='split-intro'>
+        <h1 className='title'>Placement predictor</h1>
+        <p className='muted'>Demo only. The model is trained on made-up data. Never use a model like this to make real decisions about people.</p>
+      </div>
+      <div>
       <form className='form' onSubmit={handleSubmit}>
         {fields.map(([name, label, step]) => (
           <label key={name}>{label}<input type='number' step={step} name={name} value={form[name]} onChange={handleChange} /></label>
@@ -77,6 +81,8 @@ export default function Predict() {
           <p className='muted'>Answered by model {result.model_version}</p>
         </article>
       )}
+      </div>
+     </div>
     </main>
   );
 }

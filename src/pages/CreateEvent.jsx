@@ -32,9 +32,12 @@ export default function CreateEvent() {
   }
 
   return (
-    <main className='wrap narrow'>
-      <h1 className='title'>Create an event</h1>
-      <p className='muted'>It goes live on the home page as soon as you save.</p>
+    <main className='wrap'>
+     <div className='split'>
+      <div className='split-intro'>
+        <h1 className='title'>Create an event</h1>
+        <p className='muted'>It goes live on the home page as soon as you save.</p>
+      </div>
       <form className='form' onSubmit={handleSubmit}>
         <label>Title<input name='title' value={form.title} onChange={handleChange} /></label>
         <label>Club<input name='club' value={form.club} onChange={handleChange} /></label>
@@ -48,6 +51,7 @@ export default function CreateEvent() {
         {error && <p role='alert' className='error'>{error}</p>}
         <button className='btn y' type='submit' disabled={saving}>{saving ? 'Saving...' : 'Create event'}<span>→</span></button>
       </form>
+     </div>
     </main>
   );
 }
