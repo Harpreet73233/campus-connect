@@ -83,7 +83,7 @@ export default function Home() {
         {next && (
           <Link className={`frame ${next.category}`} to={`/events/${next.id}`}>
             <div className='in'>
-              <span className='pill' style={{ alignSelf: 'flex-start', marginBottom: 'auto' }}>Up next · {fmt(next.date).day} {fmt(next.date).mon}</span>
+              <span className='pill' style={{ alignSelf: 'flex-start', marginBottom: 'auto' }}>Up next · {fmt(next.date).day} {fmt(next.date).mon} {fmt(next.date).year}</span>
               <h2>{next.title}</h2>
               <p style={{ margin: '6px 0 0' }}>{next.club}</p>
             </div>

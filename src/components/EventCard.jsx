@@ -6,14 +6,14 @@ export default function EventCard({ event, isRegistered, onToggle, isAdmin, onDe
   const [confirm, setConfirm] = useState(false);
   const left = event.seats - event.registered;
   const pct = Math.min(100, Math.round((event.registered / event.seats) * 100));
-  const { day, mon } = fmt(event.date);
+  const { day, mon, year } = fmt(event.date);
   const tag = left <= 0 ? 'Sold out' : pct >= 80 ? 'Almost full' : null;
 
   return (
     <article className={`card ${event.category}`}>
       {tag && <span className='sticker'>{tag}</span>}
       <div className='card-top'>
-        <div className='date'><b>{day}</b><span>{mon}</span></div>
+        <div className='date'><b>{day}</b><span>{mon} {year}</span></div>
         <span className='pill'>{event.category}</span>
       </div>
       <h3><Link to={`/events/${event.id}`}>{event.title}</Link></h3>
