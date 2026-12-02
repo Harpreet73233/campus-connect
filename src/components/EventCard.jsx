@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fmt } from '../format';
 
-export default function EventCard({ event, isRegistered, onToggle }) {
+export default function EventCard({ event, isRegistered, onToggle, isAdmin, onDelete }) {
+  const [confirm, setConfirm] = useState(false);
   const left = event.seats - event.registered;
   const pct = Math.min(100, Math.round((event.registered / event.seats) * 100));
   const { day, mon } = fmt(event.date);
@@ -24,6 +26,19 @@ export default function EventCard({ event, isRegistered, onToggle }) {
         </button>
       ) : (
         <Link className='rsvp' to='/login'>Login to RSVP<span>→</span></Link>
+      )}
+      {isAdmin && (
+        <div className='admin'>
+          <Link className='mini' to={`/events/${event.id}/edit`}>Edit</Link>
+          {confirm ? (
+            <>
+              <button className='mini danger' onClick={() => onDelete(event.id)}>Confirm delete</button>
+              <button className='mini' onClick={() => setConfirm(false)}>Cancel</button>
+            </>
+          ) : (
+            <button className='mini' onClick={() => setConfirm(true)}>Delete</button>
+          )}
+        </div>
       )}
     </article>
   );

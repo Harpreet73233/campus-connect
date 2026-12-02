@@ -49,6 +49,7 @@ export default function EventDetails() {
         <div className='seat'><i style={{ '--w': `${pct}%` }} /></div>
         {user && user.role === 'admin' && (
           <div className='row'>
+            <Link className='btn y' to={`/events/${id}/edit`}>Edit event</Link>
             {confirm ? (
               <>
                 <button className='btn y' onClick={handleDelete}>Yes, delete it</button>

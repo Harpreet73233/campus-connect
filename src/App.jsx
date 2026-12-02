@@ -42,6 +42,7 @@ export default function App() {
             <Route path='/' element={<Home />} />
             <Route path='/events/:id' element={<EventDetails />} />
             <Route path='/create' element={<ProtectedRoute role='admin'><CreateEvent /></ProtectedRoute>} />
+            <Route path='/events/:id/edit' element={<ProtectedRoute role='admin'><CreateEvent /></ProtectedRoute>} />
             <Route path='/login' element={<Login />} />
             <Route path='/register' element={<Register />} />
             <Route path='/predict' element={<Predict />} />

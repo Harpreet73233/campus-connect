@@ -63,3 +63,8 @@ h1.title{font-size:clamp(44px,7vw,72px);line-height:1;margin-bottom:10px}
 .split-intro{position:sticky;top:110px}.split-intro .muted{max-width:380px;font-size:16px}
 .split .form{margin-top:0}
 @media(max-width:860px){.split{grid-template-columns:1fr;gap:20px}.split-intro{position:static}}
+
+/* admin actions on cards */
+.admin{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.mini{border:1.5px solid rgba(255,255,255,.85);background:transparent;color:#fff;border-radius:999px;padding:6px 14px;font:700 12px var(--mono);cursor:pointer;text-decoration:none;transition:.2s}
+.mini:hover{background:#fff;color:var(--ink)}.mini.danger{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}

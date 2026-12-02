@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { getEvents, getMyRsvps, rsvpEvent, cancelRsvp } from '../api';
+import { getEvents, getMyRsvps, rsvpEvent, cancelRsvp, deleteEvent } from '../api';
 import { useAuth } from '../AuthContext';
 import { useToast } from '../components/Toast';
 import { fmt } from '../format';
@@ -50,6 +50,16 @@ export default function Home() {
       else await rsvpEvent(id);
       await loadData();
       toast(was ? 'RSVP cancelled' : "You're in! See you there 🎉");
+    } catch (err) {
+      toast(err.message);
+    }
+  }
+
+  async function handleDelete(id) {
+    try {
+      await deleteEvent(id);
+      await loadData();
+      toast('Event deleted');
     } catch (err) {
       toast(err.message);
     }
@@ -111,7 +121,7 @@ export default function Home() {
         <section className='grid'>
           {filtered.map((e, i) => (
             <Reveal key={e.id} d={i % 3}>
-              <EventCard event={e} isRegistered={myIds.includes(e.id)} onToggle={user ? toggleRegister : null} />
+              <EventCard event={e} isRegistered={myIds.includes(e.id)} onToggle={user ? toggleRegister : null} isAdmin={user?.role === 'admin'} onDelete={handleDelete} />
             </Reveal>
           ))}
         </section>
