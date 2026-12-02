@@ -1,7 +1,8 @@
-import { lazy, Suspense } from 'react';
-import { Routes, Route, Link } from 'react-router-dom';
+import { lazy, Suspense, useState } from 'react';
+import { Routes, Route, NavLink, Link, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
 import ProtectedRoute from './components/ProtectedRoute';
+import { ToastProvider } from './components/Toast';
 import { useAuth } from './AuthContext';
 import Predict from './pages/Predict';
 
@@ -13,44 +14,41 @@ const Register = lazy(() => import('./pages/Register'));
 
 export default function App() {
   const { user, logout } = useAuth();
+  const [open, setOpen] = useState(false);
+  const loc = useLocation();
 
   return (
-    <>
+    <ToastProvider>
       <nav className='nav'>
-        <Link to='/'>Home</Link>
-        <Link to='/predict'>Placement Predictor</Link>
-        {user && user.role === 'admin' && <Link to='/create'>Create Event</Link>}
-        <span className='spacer' />
-        {user ? (
-          <>
-            <span>Hi, {user.name} ({user.role})</span>
-            <button className='link-button' onClick={logout}>Logout</button>
-          </>
-        ) : (
-          <>
-            <Link to='/login'>Login</Link>
-            <Link to='/register'>Register</Link>
-          </>
-        )}
+        <Link to='/' className='logo'><i />CampusConnect</Link>
+        <div className={open ? 'links open' : 'links'} onClick={() => setOpen(false)}>
+          <NavLink to='/' end>Events</NavLink>
+          <NavLink to='/predict'>Placement Predictor</NavLink>
+          {user && user.role === 'admin' && <NavLink to='/create'>Create Event</NavLink>}
+          {user ? (
+            <button className='btn' onClick={logout}>Logout · {user.name.split(' ')[0]} ({user.role})</button>
+          ) : (
+            <>
+              <NavLink to='/login'>Login</NavLink>
+              <Link className='btn' to='/register'>Join <span>→</span></Link>
+            </>
+          )}
+        </div>
+        <button className='burger' aria-label='Menu' aria-expanded={open} onClick={() => setOpen(!open)}><span /><span /></button>
       </nav>
-      <Suspense fallback={<main className='container'><p>Loading page...</p></main>}>
-        <Routes>
-          <Route path='/' element={<Home />} />
-          <Route path='/events/:id' element={<EventDetails />} />
-          <Route
-            path='/create'
-            element={
-              <ProtectedRoute role='admin'>
-                <CreateEvent />
-              </ProtectedRoute>
-            }
-          />
-          <Route path='/login' element={<Login />} />
-          <Route path='/register' element={<Register />} />
-          <Route path='/predict' element={<Predict />} />
-          <Route path='*' element={<main className='container'><p>Page not found</p></main>} />
-        </Routes>
+      <Suspense fallback={<main className='wrap'><div className='sk' style={{ height: 240 }} /></main>}>
+        <div className='page' key={loc.pathname}>
+          <Routes>
+            <Route path='/' element={<Home />} />
+            <Route path='/events/:id' element={<EventDetails />} />
+            <Route path='/create' element={<ProtectedRoute role='admin'><CreateEvent /></ProtectedRoute>} />
+            <Route path='/login' element={<Login />} />
+            <Route path='/register' element={<Register />} />
+            <Route path='/predict' element={<Predict />} />
+            <Route path='*' element={<main className='wrap'><div className='empty'><h2>Page not found</h2><Link className='btn y' to='/'>Back home <span>→</span></Link></div></main>} />
+          </Routes>
+        </div>
       </Suspense>
-    </>
+    </ToastProvider>
   );
 }

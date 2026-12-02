@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { getEvent, deleteEvent } from '../api';
 import { useAuth } from '../AuthContext';
+import { fmt } from '../format';
 
 export default function EventDetails() {
   const { id } = useParams();
@@ -10,6 +11,7 @@ export default function EventDetails() {
   const [event, setEvent] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [confirm, setConfirm] = useState(false);
 
   useEffect(() => {
     setLoading(true);
@@ -29,20 +31,33 @@ export default function EventDetails() {
     }
   }
 
-  if (loading) return <main className='container'><p>Loading...</p></main>;
-  if (error) return <main className='container'><p role='alert' className='error'>{error}</p></main>;
+  if (loading) return <main className='wrap'><div className='sk' style={{ height: 380 }} /></main>;
+  if (error) return <main className='wrap'><div className='empty'><h2>Something went wrong</h2><p role='alert' className='error'>{error}</p><Link className='btn y' to='/'>Back to events</Link></div></main>;
 
+  const pct = Math.min(100, Math.round((event.registered / event.seats) * 100));
   return (
-    <main className='container'>
-      <Link to='/'>Back to events</Link>
-      <article className='card details'>
-        <span className='badge'>{event.category}</span>
+    <main className='wrap'>
+      <Link className='back' to='/'>← Back to events</Link>
+      <article className={`detail ${event.category}`}>
+        <span className='pill'>{event.category}</span>
         <h1>{event.title}</h1>
-        <p className='muted'>Organised by {event.club}</p>
-        <p>Date: {event.date}</p>
-        <p>Seats: {event.registered} of {event.seats} taken</p>
+        <p>Organised by {event.club}</p>
+        <div className='facts'>
+          <div>{fmt(event.date).full}</div>
+          <div>{event.registered} of {event.seats} seats taken</div>
+        </div>
+        <div className='seat'><i style={{ '--w': `${pct}%` }} /></div>
         {user && user.role === 'admin' && (
-          <button onClick={handleDelete}>Delete event</button>
+          <div className='row'>
+            {confirm ? (
+              <>
+                <button className='btn y' onClick={handleDelete}>Yes, delete it</button>
+                <button className='btn' onClick={() => setConfirm(false)}>Keep event</button>
+              </>
+            ) : (
+              <button className='btn' onClick={() => setConfirm(true)}>Delete event</button>
+            )}
+          </div>
         )}
       </article>
     </main>

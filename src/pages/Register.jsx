@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
+import AuthShell from '../components/AuthShell';
 
 export default function Register() {
   const { register } = useAuth();
@@ -25,23 +26,15 @@ export default function Register() {
   }
 
   return (
-    <main className='container'>
-      <h1>Create account</h1>
+    <AuthShell title='Join the crowd.'>
       <form className='form' onSubmit={handleSubmit}>
-        <label>Name
-          <input value={name} onChange={(e) => setName(e.target.value)} />
-        </label>
-        <label>Email
-          <input type='email' value={email} onChange={(e) => setEmail(e.target.value)} />
-        </label>
-        <label>Password (at least 8 characters)
-          <input type='password' value={password} onChange={(e) => setPassword(e.target.value)} />
-        </label>
+        <label>Name<input value={name} onChange={(e) => setName(e.target.value)} /></label>
+        <label>Email<input type='email' value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+        <label>Password (at least 8 characters)<input type='password' value={password} onChange={(e) => setPassword(e.target.value)} /></label>
         {error && <p role='alert' className='error'>{error}</p>}
-        <button type='submit' disabled={saving}>{saving ? 'Creating...' : 'Register'}</button>
-        <p>Already have an account? <Link to='/login'>Login</Link></p>
+        <button className='btn y' type='submit' disabled={saving}>{saving ? 'Creating...' : 'Register'}<span>→</span></button>
+        <p className='muted'>Already have an account? <Link to='/login'>Login</Link></p>
       </form>
-    </main>
+    </AuthShell>
   );
 }
-

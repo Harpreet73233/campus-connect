@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
+import AuthShell from '../components/AuthShell';
 
 export default function Login() {
   const { login } = useAuth();
@@ -24,19 +25,14 @@ export default function Login() {
   }
 
   return (
-    <main className='container'>
-      <h1>Login</h1>
+    <AuthShell title='Welcome back.'>
       <form className='form' onSubmit={handleSubmit}>
-        <label>Email
-          <input type='email' value={email} onChange={(e) => setEmail(e.target.value)} />
-        </label>
-        <label>Password
-          <input type='password' value={password} onChange={(e) => setPassword(e.target.value)} />
-        </label>
+        <label>Email<input type='email' value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+        <label>Password<input type='password' value={password} onChange={(e) => setPassword(e.target.value)} /></label>
         {error && <p role='alert' className='error'>{error}</p>}
-        <button type='submit' disabled={saving}>{saving ? 'Logging in...' : 'Login'}</button>
-        <p>New here? <Link to='/register'>Create an account</Link></p>
+        <button className='btn y' type='submit' disabled={saving}>{saving ? 'Logging in...' : 'Login'}<span>→</span></button>
+        <p className='muted'>New here? <Link to='/register'>Create an account</Link></p>
       </form>
-    </main>
+    </AuthShell>
   );
 }
