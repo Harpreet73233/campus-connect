@@ -60,29 +60,39 @@ export default function Predict() {
 
   return (
     <main className='wrap'>
-     <div className='split'>
-      <div className='split-intro'>
-        <h1 className='title'>Placement predictor</h1>
-        <p className='muted'>Demo only. The model is trained on made-up data. Never use a model like this to make real decisions about people.</p>
+      <div className='split'>
+        <div className='split-intro'>
+          <span className='eyebrow'><i className='pulse-dot' />ML Telemetry</span>
+          <h1 className='title'>Placement predictor</h1>
+          <p className='muted'>Demo only. The model is trained on made-up data. Never use a model like this to make real decisions about people.</p>
+          <div className='studio-card'>
+            <strong>Input Parameters</strong>
+            <p>Adjust academic GPA, completed internships, portfolio projects, and coding benchmark score to estimate placement likelihood.</p>
+          </div>
+        </div>
+        <div>
+          <form className='form' onSubmit={handleSubmit}>
+            <div className='form-grid-2'>
+              {fields.map(([name, label, step]) => (
+                <label key={name}>{label}<input type='number' step={step} name={name} value={form[name]} onChange={handleChange} /></label>
+              ))}
+            </div>
+            <button className='btn y' type='submit' disabled={loading}>{loading ? 'Predicting...' : 'Predict'}<span>→</span></button>
+          </form>
+          {loading && slow && <p className='muted' style={{ marginTop: 14 }}>Waking up the server (free hosting sleeps when idle). This can take up to a minute...</p>}
+          {error && <p role='alert' className='error' style={{ marginTop: 14 }}>{error}</p>}
+          {result && (
+            <article className='result'>
+              <div className='result-head'>
+                <h2>{percent}% chance: {result.label}</h2>
+                <span className='result-score'>{percent}%</span>
+              </div>
+              <div className='bar'><i key={percent} style={{ '--w': `${percent}%` }} /></div>
+              <p className='muted' style={{ margin: 0 }}>Answered by model {result.model_version}</p>
+            </article>
+          )}
+        </div>
       </div>
-      <div>
-      <form className='form' onSubmit={handleSubmit}>
-        {fields.map(([name, label, step]) => (
-          <label key={name}>{label}<input type='number' step={step} name={name} value={form[name]} onChange={handleChange} /></label>
-        ))}
-        <button className='btn y' type='submit' disabled={loading}>{loading ? 'Predicting...' : 'Predict'}<span>→</span></button>
-      </form>
-      {loading && slow && <p className='muted'>Waking up the server (free hosting sleeps when idle). This can take up to a minute...</p>}
-      {error && <p role='alert' className='error'>{error}</p>}
-      {result && (
-        <article className='result'>
-          <h2>{percent}% chance: {result.label}</h2>
-          <div className='bar'><i key={percent} style={{ '--w': `${percent}%` }} /></div>
-          <p className='muted'>Answered by model {result.model_version}</p>
-        </article>
-      )}
-      </div>
-     </div>
     </main>
   );
 }

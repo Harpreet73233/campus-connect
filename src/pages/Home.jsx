@@ -74,27 +74,54 @@ export default function Home() {
 
   return (
     <main className='wrap'>
-      <header className='hero'>
-        <div>
-          <h1>Where campus <em>comes alive.</em>{!loading && !error && <span className='sticker'>{events.length} events live</span>}</h1>
-          <p className='lead'>Discover what is happening on campus and RSVP in a tap.</p>
-          <a className='btn y' href='#events'>Browse events <span>→</span></a>
+      <header className='hero-bento'>
+        <div className='hero-main'>
+          <div>
+            <span className='eyebrow'>
+              <i className='pulse-dot' />
+              {!loading && !error ? `${events.length} events live` : 'Campus feed'}
+            </span>
+            <h1>Where campus <em>comes alive.</em></h1>
+            <p className='lead'>Discover what is happening on campus and RSVP in a tap.</p>
+          </div>
+          <div className='hero-actions'>
+            <a className='btn y' href='#events'>Browse events <span>→</span></a>
+            <Link className='btn ghost' to='/predict'>Placement Predictor <span>→</span></Link>
+          </div>
         </div>
+
         {next && (
-          <Link className={`frame ${next.category}`} to={`/events/${next.id}`}>
-            <div className='in'>
-              <span className='pill' style={{ alignSelf: 'flex-start', marginBottom: 'auto' }}>Up next · {fmt(next.date).day} {fmt(next.date).mon} {fmt(next.date).year}</span>
-              <h2>{next.title}</h2>
-              <p style={{ margin: '6px 0 0' }}>{next.club}</p>
+          <Link className={`spotlight ${next.category}`} to={`/events/${next.id}`}>
+            <div className='spotlight-top'>
+              <span className='spotlight-tag'>Up next · {next.category}</span>
+              <span className='spotlight-date'>{fmt(next.date).day} {fmt(next.date).mon} {fmt(next.date).year}</span>
             </div>
-            <div className='ring'>
-              <svg viewBox='0 0 100 100'><defs><path id='c' d='M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0' /></defs><text><textPath href='#c'>SEE YOU THERE • SEE YOU THERE •</textPath></text></svg>
+            <div className='spotlight-body'>
+              <h2>{next.title}</h2>
+              <p className='spotlight-club'>{next.club}</p>
+            </div>
+            <div>
+              <div className='seat-meta'>
+                <span>Seats reserved</span>
+                <strong>{next.registered} / {next.seats}</strong>
+              </div>
+              <div className='seat' style={{ marginBottom: 16 }}>
+                <i style={{ '--w': `${Math.min(100, Math.round((next.registered / next.seats) * 100))}%` }} />
+              </div>
+              <div className='spotlight-foot'>
+                <span>Open event pass</span>
+                <span>View details →</span>
+              </div>
             </div>
           </Link>
         )}
       </header>
 
-      <div className='marquee' aria-hidden='true'><div>{[...words, ...words, ...words, ...words].map((w, i) => <span key={i}>{w} ✺</span>)}</div></div>
+      <div className='ticker' aria-hidden='true'>
+        <div className='ticker-track'>
+          {[...words, ...words, ...words, ...words].map((w, i) => <span key={i}>{w}</span>)}
+        </div>
+      </div>
 
       <section className='stats'>
         <StatCard label='Total events' value={events.length} />
@@ -103,10 +130,19 @@ export default function Home() {
       </section>
 
       <section className='controls' id='events'>
-        <input type='text' placeholder='Search events...' value={search} onChange={(e) => setSearch(e.target.value)} aria-label='Search events' />
+        <div className='search-box'>
+          <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'>
+            <circle cx='11' cy='11' r='8' />
+            <path d='m21 21-4.3-4.3' />
+          </svg>
+          <input type='text' placeholder='Search events...' value={search} onChange={(e) => setSearch(e.target.value)} aria-label='Search events' />
+        </div>
         <div className='chips'>
           {categories.map((c) => (
-            <button key={c} className={c === category ? 'chip active' : 'chip'} onClick={() => setCategory(c)}>{c}</button>
+            <button key={c} className={c === category ? `chip active ${c}` : `chip ${c}`} onClick={() => setCategory(c)}>
+              {c !== 'All' && <i className='chip-dot' />}
+              {c}
+            </button>
           ))}
         </div>
       </section>

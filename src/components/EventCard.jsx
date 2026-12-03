@@ -11,15 +11,26 @@ export default function EventCard({ event, isRegistered, onToggle, isAdmin, onDe
 
   return (
     <article className={`card ${event.category}`}>
-      {tag && <span className='sticker'>{tag}</span>}
       <div className='card-top'>
         <div className='date'><b>{day}</b><span>{mon} {year}</span></div>
-        <span className='pill'>{event.category}</span>
+        <div className='card-badges'>
+          <span className='pill'>{event.category}</span>
+          {tag && <span className={left <= 0 ? 'sticker sold-out' : 'sticker'}>{tag}</span>}
+        </div>
       </div>
+
       <h3><Link to={`/events/${event.id}`}>{event.title}</Link></h3>
       <p className='by'>{event.club}</p>
-      <div className='seat'><i style={{ '--w': `${pct}%` }} /></div>
-      <p className='left'>{left > 0 ? `${left} of ${event.seats} seats left` : 'No seats left'}</p>
+
+      <div className='seat-wrap'>
+        <div className='seat-meta'>
+          <span>Capacity</span>
+          <strong>{pct}% filled</strong>
+        </div>
+        <div className='seat'><i style={{ '--w': `${pct}%` }} /></div>
+        <p className='left'>{left > 0 ? `${left} of ${event.seats} seats left` : 'No seats left'}</p>
+      </div>
+
       {onToggle ? (
         <button className={isRegistered ? 'rsvp on' : 'rsvp'} onClick={() => onToggle(event.id)} disabled={left <= 0 && !isRegistered}>
           {isRegistered ? "You're in · Cancel" : 'RSVP'}<span>→</span>
@@ -27,6 +38,7 @@ export default function EventCard({ event, isRegistered, onToggle, isAdmin, onDe
       ) : (
         <Link className='rsvp' to='/login'>Login to RSVP<span>→</span></Link>
       )}
+
       {isAdmin && (
         <div className='admin'>
           <Link className='mini' to={`/events/${event.id}/edit`}>Edit</Link>

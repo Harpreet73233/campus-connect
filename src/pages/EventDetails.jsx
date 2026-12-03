@@ -35,16 +35,28 @@ export default function EventDetails() {
   if (error) return <main className='wrap'><div className='empty'><h2>Something went wrong</h2><p role='alert' className='error'>{error}</p><Link className='btn y' to='/'>Back to events</Link></div></main>;
 
   const pct = Math.min(100, Math.round((event.registered / event.seats) * 100));
+  const remaining = Math.max(0, event.seats - event.registered);
+
   return (
     <main className='wrap'>
       <Link className='back' to='/'>← Back to events</Link>
       <article className={`detail ${event.category}`}>
         <span className='pill'>{event.category}</span>
         <h1>{event.title}</h1>
-        <p>Organised by {event.club}</p>
+        <p className='detail-club'>Organised by {event.club}</p>
         <div className='facts'>
-          <div>{fmt(event.date).full}</div>
-          <div>{event.registered} of {event.seats} seats taken</div>
+          <div>
+            <span>Schedule</span>
+            <strong>{fmt(event.date).full}</strong>
+          </div>
+          <div>
+            <span>Attendance</span>
+            <strong>{event.registered} of {event.seats} seats taken</strong>
+          </div>
+          <div>
+            <span>Availability</span>
+            <strong>{remaining > 0 ? `${remaining} seats remaining (${pct}% full)` : 'Sold out'}</strong>
+          </div>
         </div>
         <div className='seat'><i style={{ '--w': `${pct}%` }} /></div>
         {user && user.role === 'admin' && (

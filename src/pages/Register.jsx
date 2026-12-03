@@ -28,9 +28,10 @@ export default function Register() {
   return (
     <AuthShell title='Join the crowd.'>
       <form className='form' onSubmit={handleSubmit}>
-        <label>Name<input value={name} onChange={(e) => setName(e.target.value)} /></label>
-        <label>Email<input type='email' value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-        <label>Password (at least 8 characters)<input type='password' value={password} onChange={(e) => setPassword(e.target.value)} /></label>
+        <h2 style={{ fontSize: 28, marginBottom: 4 }}>Create account</h2>
+        <label>Name<input placeholder='Alex Rivera' value={name} onChange={(e) => setName(e.target.value)} /></label>
+        <label>Email<input type='email' placeholder='you@campus.edu' value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+        <label>Password (at least 8 characters)<input type='password' placeholder='Minimum 8 characters' value={password} onChange={(e) => setPassword(e.target.value)} /></label>
         {error && <p role='alert' className='error'>{error}</p>}
         <button className='btn y' type='submit' disabled={saving}>{saving ? 'Creating...' : 'Register'}<span>→</span></button>
         <p className='muted'>Already have an account? <Link to='/login'>Login</Link></p>
